@@ -83,19 +83,19 @@ min-height:200px;
  
 &:nth-child(1) {
       background-image:url("picture's/haven1.png");
-      background-size:contain;
+      background-size:cover;
       background-repeat:auto;
     }
 
     &:nth-child(2) {
-      background-image:url("picture's/infinetely scalable ponies.png");
-      background-size:contain;
+      background-image:url("picture's/infinitely scalable ponies.png");
+      background-size:cover;
       background-repeat:auto;
     }
 
     &:nth-child(3) {
       background-image:url("picture's/first iteration of my website.png");
-      background-size:contain;
+      background-size:cover;
       background-repeat:auto;
 }
 }
