@@ -82,21 +82,21 @@ align-items:center;
 min-height:200px;
  
 &:nth-child(1) {
-      background-image:url("picture's/haven1");
+      background-image:url("picture's/haven1.png");
       background-size:contain;
       background-repeat:auto;
     }
 
     &:nth-child(2) {
-      background-image:url("picture's/infinetely scalable ponies");
+      background-image:url("picture's/infinetely scalable ponies.png");
       background-size:contain;
-      background-color:auto;
+      background-repeat:auto;
     }
 
     &:nth-child(3) {
-      background-image:url("picture's/first iteration of my website");
+      background-image:url("picture's/first iteration of my website.png");
       background-size:contain;
-      background-color:auto;
+      background-repeat:auto;
 }
 }
 
