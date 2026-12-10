@@ -36,6 +36,7 @@
 
 .textcol {
   flex:80%;
+  padding-left:4px;
   font-size:2vw;
   justify-content:left;
   align-items:flex-start;
@@ -57,13 +58,60 @@
  padding:1px;
 }
 
-.selfie {
-    flex:20%;
+.carousel {
+font-family:lcdfont;
+margin: 0 auto;
+padding:20px 0;
+border: radius 20px;
+max-width:1300px;
+overflow:hidden;
+display:flex;   
+>*{flex:0 0 100%;} 
+&:hover .group {
+animation-play-state:paused;
+}
+} 
+
+.card {
+width:100%;
+color:rgba(255,92,0);
+border-radius:24px;
+padding:20px;
+font-size:xx-large;
+align-items:center;
+min-height:200px;
+ 
+&:nth-child(1) {
+      background-image:url("picture's/haven1");
+      background-size:contain;
+      background-repeat:auto;
+    }
+
+    &:nth-child(2) {
+      background-image:url("picture's/infinetely scalable ponies");
+      background-size:contain;
+      background-color:auto;
+    }
+
+    &:nth-child(3) {
+      background-image:url("picture's/first iteration of my website");
+      background-size:contain;
+      background-color:auto;
+}
 }
 
-.selfieImg {
-    height:80%;
-    width:80%;
-    position: relative;
-    border:inset 5px rgba(255,92,0,0.75);
+.group {
+    display:flex;
+    gap:20px;
+    padding-right: 20px;
+    will-change:transform;
+    animation: scrolling 10s linear infinite;
+}
+
+@keyframes scrolling {
+    0% {
+     transform: translateX(0);   
+    }
+    100% {transform: translateX(-100%);
+    }
 }
