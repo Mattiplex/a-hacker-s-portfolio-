@@ -1,66 +1,51 @@
-const letters="101010010010101010"
+const letters ="10";
 
-function scrambleText(element) {
-    const originalText = element.dataset.value ||
-    element.textContent;
-    element.dataset.value = originalText;
+function scrambleText(element, speed = 70, lineByLine = false) {
+const originalText = element.dataset.value || element.textContent;
+element.dataset.value= originalText;
 
-    let iteration = 0;
+clearInterval(element.scrambleInterval);
 
-    clearInterval(element.scrambleInterval);
+const lines = lineByLine ? originalText.split("\n") : [originalText];
 
-    element.scrambleInterval = setInterval(()=> {element.textContent = originalText.split("")
-        .map((letter,index) => {
-            if(index<iteration) {
-                return originalText[index];
-            }
-            return letters[Math.floor(Math.random()*letters.length)];
-        })
-        .join("");
+let iteration = 0;
+const maxlength = Math.max(...lines.map(line=>line.length));
 
-        if (iteration >= originalText.length) {
-            clearInterval(element.scrambleInterval);
-        }
+element.scrambleInterval = setInterval(() => {
+element.textContent = lines.map(line => {
+return line.split("").map((letter,index) => {
+if (letter === " "|| letter === "\t") {
+return letter;
+}
 
-        iteration += 0.5;
-},70);
+if (index < iteration) {
+    return letter;
+}
+
+return letters[
+Math.floor(Math.random()*letters.length)
+];
+
+}).join("");
+}).join("\n");
+
+if (iteration >= maxlength) {
+clearInterval(element.scrambleInterval);
+element.textContent = originalText;
+}
+
+iteration += 0.5;
+},speed);
 }
 
 window.addEventListener("DOMContentLoaded",()=> {
-    document.querySelectorAll(".scramble").forEach(element => {
-        scrambleText(element);
-    })
-})
-
-
-function scrambleText(element) {
-    const originalText = element.dataset.value ||
-    element.textContent;
-    element.dataset.value = originalText;
-
-    let iteration = 0;
-
-    clearInterval(element.scrambleInterval);
-
-    element.scrambleInterval = setInterval(()=> {element.textContent = originalText.split("")
-        .map((letter,index) => {
-            if(index<iteration) {
-                return originalText[index];
-            }
-            return letters[Math.floor(Math.random()*letters.length)];
-        })
-        .join("");
-
-        if (iteration >= originalText.length) {
-            clearInterval(element.scrambleInterval);
-        }
-
-        iteration += 0.5;
-},20);
-}
-
-window.addEventListener("DOMContentLoaded",()=> {
-    document.querySelectorAll(".scramble1").forEach(element => {
-        scrambleText(element);
-    })
-})
+document.querySelectorAll(".ascii").forEach(element=> {
+scrambleText(element,70,true);
+});
+document.querySelectorAll(".scramble").forEach(element=> {
+scrambleText(element,70,false);
+});
+document.querySelectorAll(".scramble1").forEach(element=> {
+scrambleText(element,20,false);
+});
+});

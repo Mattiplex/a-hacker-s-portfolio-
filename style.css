@@ -27,6 +27,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    width:100%;
 }
 
 .introduction {
@@ -35,13 +36,22 @@
 }
 
 .textcol {
-  flex:80%;
+  max-width:70%;
+  flex:70%;
   padding-left:4px;
   font-size:2vw;
   justify-content:left;
   align-items:flex-start;
    flex-direction: column;
     flex-flow: column nowrap;
+    margin-top:40px;
+}
+.ascii {
+flex:25%;
+color:rgba(255,92,0);
+white-space: pre; 
+overflow-x: auto;
+font-family:monospace;
 }
 
 
@@ -80,6 +90,7 @@ padding:20px;
 font-size:xx-large;
 align-items:center;
 min-height:200px;
+min-width:400px;
  
 &:nth-child(1) {
       background-image:url("picture's/haven1.png");
@@ -94,12 +105,17 @@ min-height:200px;
     }
 
     &:nth-child(3) {
-      background-image:url("picture's/first iteration of my website.png");
+      background-image:url("picture's/rainbow dash animation.png");
       background-size:cover;
       background-repeat:auto;
+    }
+    &:nth-child(4) {
+    background-image:url(sd);
+    background-size:cover;
+    background-repeat:auto;
+    background-color:purple;
+    }
 }
-}
-
 .group {
     display:flex;
     gap:20px;
@@ -114,4 +130,46 @@ min-height:200px;
     }
     100% {transform: translateX(-100%);
     }
+}
+
+@media screen and (max-width:400px) {
+
+.card {
+color:rgba(255,92,0);
+border-radius:24px;
+padding:20px;
+font-size:xx-large;
+align-items:center;
+min-height:100px;
+min-width: 200px;
+ 
+&:nth-child(1) {
+      background-image:url("picture's/haven1.png");
+      background-size:cover;
+      background-repeat:auto;
+      background-color: aqua;
+    }
+
+    &:nth-child(2) {
+      background-image:url("picture's/infinitely scalable ponies.png");
+      background-size:cover;
+      background-repeat:auto;
+      background-color: aqua;
+    }
+
+    &:nth-child(3) {
+      background-image:url("picture's/rainbow dash animation.png");
+      background-size:cover;
+      background-repeat:auto;
+      background-color: aqua;
+    }
+    &:nth-child(4) {
+     background-image:url(sd);
+     background-size:cover;
+     background-repeat:auto;
+     background-color:purple;
+    }
+}
+
+
 }
