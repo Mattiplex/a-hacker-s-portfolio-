@@ -43,9 +43,13 @@ document.querySelectorAll(".ascii").forEach(element=> {
 scrambleText(element,70,true);
 });
 document.querySelectorAll(".scramble").forEach(element=> {
+element.addEventListener("mouseenter", () => {
 scrambleText(element,70,false);
 });
+});
 document.querySelectorAll(".scramble1").forEach(element=> {
+element.addEventListener("mouseenter", () => {
 scrambleText(element,20,false);
+});
 });
 });

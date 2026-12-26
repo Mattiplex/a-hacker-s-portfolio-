@@ -39,12 +39,12 @@
   max-width:70%;
   flex:70%;
   padding-left:4px;
-  font-size:2vw;
+  font-size:2.25vw;
   justify-content:left;
   align-items:flex-start;
    flex-direction: column;
     flex-flow: column nowrap;
-    margin-top:40px;
+    margin-top:60px;
 }
 .ascii {
 flex:25%;
@@ -171,5 +171,8 @@ min-width: 200px;
     }
 }
 
+.ascii {
+display:none;
+}
 
 }
