@@ -46,10 +46,16 @@ document.querySelectorAll(".scramble").forEach(element=> {
 element.addEventListener("mouseenter", () => {
 scrambleText(element,70,false);
 });
+document.querySelectorAll(".scramble").forEach(element=> {
+scrambleText(element,70,false);
+});
 });
 document.querySelectorAll(".scramble1").forEach(element=> {
 element.addEventListener("mouseenter", () => {
 scrambleText(element,20,false);
+})
 });
+document.querySelectorAll(".scramble1").forEach(element=> {
+scrambleText(element,20,false);
 });
 });
